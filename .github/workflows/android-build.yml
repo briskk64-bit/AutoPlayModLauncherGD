@@ -9,19 +9,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Geode SDK
-        uses: geode-sdk/cli@main
-
       - name: Build Geode mod
-        run: geode build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: latest
+          target: android64
 
-      - name: Upload Geode mod
+      - name: Upload mod
         uses: actions/upload-artifact@v4
         with:
           name: Android-AutoDodge
-          path: build/*.geode
+          path: build/**/*.geode
           if-no-files-found: error
-          
