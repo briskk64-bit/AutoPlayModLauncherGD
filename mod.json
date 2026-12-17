@@ -1,8 +1,8 @@
 
 {
-  "geode": "v5.0.0",
+  "geode": "v6.1.0",
   "gd": {
-    "android": "2.2074"
+    "android": "2.2091"
   },
   "id": "briskk64-bit.jas-autododge",
   "name": "Jas Auto-Dodge",
