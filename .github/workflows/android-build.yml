@@ -1,0 +1,27 @@
+
+name: Geode Android Auto-Dodge Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Geode SDK
+        uses: geode-sdk/cli@main
+
+      - name: Build Geode mod
+        run: geode build
+
+      - name: Upload Geode mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-AutoDodge
+          path: build/*.geode
+          if-no-files-found: error
+          
